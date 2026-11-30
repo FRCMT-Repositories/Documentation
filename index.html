@@ -5,7 +5,7 @@
 <title>FRCMT | Galeria de Eventos</title>
 <style>
 :root{font:17px system-ui;color:#172a26;background:#edf2ee;--green:#00483a;--line:#cfdbd3}*{box-sizing:border-box}body{margin:0}header{background:#092c25;color:white}nav,main,.hero,footer{max-width:1120px;margin:auto;padding:1rem clamp(1rem,4vw,2.5rem)}nav{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff29}nav strong{font-size:1.2rem;letter-spacing:.14em}button,a{touch-action:manipulation}button{border:1px solid transparent;border-radius:.5rem;padding:.55rem .85rem;font:inherit;cursor:pointer;background:var(--green);color:white}button:disabled{opacity:.6;cursor:wait}nav button{background:transparent;border-color:#a5c3b4}.hero{padding-block:3.5rem;background:radial-gradient(ellipse at right,#166c4b,transparent 66%)}h1{font-size:clamp(2.6rem,7vw,5.6rem);line-height:.95;letter-spacing:-.065em;margin:.25em 0}.hero p{color:#cce1d5;margin-bottom:0}h2,h3{line-height:1.12}article,section.panel{background:white;border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,3vw,1.6rem);margin:1rem 0}article h3{margin:.45rem 0;font-size:1.6rem}time{color:#466057}p.description{white-space:pre-wrap;overflow-wrap:anywhere}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:.8rem}.gallery figure{margin:0;min-width:0}.gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:.6rem;background:#dfe8e0}figcaption{margin-top:.35rem}li{margin:.45rem 0}input,textarea,select{display:block;width:100%;padding:.55rem;border:1px solid #a4b6ad;border-radius:.4rem;font:inherit}label{display:block;margin:.7rem 0}form{max-width:42rem}form button{margin:.4rem .3rem .4rem 0}#status{min-height:1.5rem;color:#794018}footer{color:#466057}dialog{max-width:min(95vw,450px);border:1px solid var(--line);border-radius:1rem}dialog::backdrop{background:#092c25a8}a{color:var(--green);overflow-wrap:anywhere}
-.hero{position:relative;isolation:isolate;overflow:hidden;background:#092c25}.mt-flag{position:absolute;inset:0 0 0 auto;width:min(80%,690px);height:100%;z-index:-1;opacity:.64}.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#092c25 24%,#092c25d9 47%,#092c2540);z-index:-1}.nav-actions{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:end}.request-row{border-top:1px solid var(--line);padding:.75rem 0;overflow-wrap:anywhere}.request-row button{margin:.3rem}.file-label{font-size:.9rem;color:#466057}</style>
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#092c25}.mt-flag{position:absolute;inset:0 0 0 auto;width:min(80%,690px);height:100%;z-index:-1;opacity:.64}.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#092c25 24%,#092c25d9 47%,#092c2540);z-index:-1}.nav-actions{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:end}.request-row{border-top:1px solid var(--line);padding:.75rem 0;overflow-wrap:anywhere}.request-row button{margin:.3rem}.file-label{font-size:.9rem;color:#466057}.event-filters{display:grid;grid-template-columns:minmax(120px,1fr) minmax(180px,3fr);gap:1rem}.event-filters[hidden],.carousel-controls[hidden]{display:none}.photo-stage{position:relative;display:grid;place-items:center;background:#102b26;border-radius:.65rem;aspect-ratio:16/9;overflow:hidden}.photo-stage img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain}.photo-message{color:white;padding:1rem;text-align:center}.carousel-controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.65rem;margin:.7rem 0}.carousel-meta{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:.65rem}.carousel-meta a[hidden]{display:none}@media(max-width:440px){.event-filters{grid-template-columns:1fr;gap:0}}</style>
 <header><nav><strong>FRCMT</strong><div class="nav-actions"><button id="requestAccess">Solicitar acesso</button><button id="account">Entrar</button></div></nav><div class="hero"><svg class="mt-flag" aria-hidden="true" viewBox="0 0 900 630" preserveAspectRatio="xMidYMid slice"><path fill="#002776" d="M0 0h900v630H0z"/><path fill="#fff" d="M450 45 855 315 450 585 45 315z"/><circle cx="450" cy="315" r="155" fill="#009739"/><path fill="#ffdf00" d="m450 190 29 86h90l-73 53 28 86-74-53-74 53 28-86-73-53h90z"/></svg><h1>Galeria de Eventos</h1><p>Fotos, projetos e materiais dos eventos de robótica de Mato Grosso para inspirar outras equipes do estado.</p></div></header>
 <main>
 <p id="status" role="status"></p>
@@ -16,13 +16,13 @@
 <label>Título <input name="title" required maxlength="160"></label>
 <label>Data do evento <input name="event_date" type="date" required></label>
 <label>Descrição <textarea name="description" rows="4" maxlength="12000"></textarea></label>
-<label>Acesso dos novos anexos <select name="access_level"><option value="public">Público</option><option value="members">Projetos e livros · equipes aprovadas</option></select></label><p class="file-label">Envie fotos e anexos restritos em etapas separadas. As fotos da galeria ficam públicas após a publicação.</p><label>Adicionar fotos e arquivos <input name="files" type="file" multiple></label>
 <button id="save">Salvar rascunho</button>
 <button id="toggle" type="button" hidden></button>
 </form>
+<form id="photoImport" hidden><label>Fotos do evento <input name="photos" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple required></label><button>Importar fotos</button></form>
 <h2>Solicitações de acesso</h2><div id="requests"></div>
 </section>
-<section aria-labelledby="events-title"><h2 id="events-title">Eventos publicados</h2><div id="events" aria-live="polite">Carregando eventos…</div></section>
+<section aria-labelledby="events-title"><h2 id="events-title">Temporadas de Mato Grosso</h2><div class="event-filters" id="eventFilters" hidden><label>Temporada <select id="season"></select></label><label>Evento <select id="event"></select></label></div><div id="events">Carregando eventos…</div></section>
 </main>
 <footer>FIRST Robotics Competition · Mato Grosso</footer>
 <dialog id="login"><form id="credentials"><h2>Entrar no FRCMT</h2><label>E-mail <input name="email" type="email" autocomplete="username" required></label><label>Senha <input name="password" type="password" autocomplete="current-password" required></label><p id="loginError" role="status"></p><button>Entrar</button><button id="closeLogin" type="button">Cancelar</button></form></dialog>
@@ -55,6 +55,8 @@ async function writeImage(path,method,file) {
 const $=id=>document.getElementById(id);
 const editor=$('editor'), picker=$('selection'), credentials=$('credentials');
 const fields=editor.elements;
+const photoImport=$('photoImport'), seasonPicker=$('season'), eventPicker=$('event');
+let carouselTimer;
 let posts=[], isAdmin=false, signedIn=false, busy=false, generation=0;
 
 function unwrap({data,error}) { if(error) throw error; return data; }
@@ -65,8 +67,8 @@ function updateEditor() {
   fields.title.value=post?.title ?? '';
   fields.event_date.value=post?.event_date ?? '';
   fields.description.value=post?.description ?? '';
-  fields.files.value='';
-  fields.access_level.value='public';
+  photoImport.hidden=!post;
+  photoImport.reset();
   $('save').textContent=post?'Salvar alterações':'Salvar rascunho';
   $('toggle').hidden=!post;
   $('toggle').textContent=post?.published?'Voltar para rascunho':'Publicar';
@@ -80,52 +82,113 @@ async function refresh() {
   picker.replaceChildren(new Option('Novo rascunho',''),...data.map(p=>new Option(p.title+(p.published?' · Publicado':' · Rascunho'),p.id)));
   picker.value=data.some(p=>p.id===selected)?selected:'';
   updateEditor();
-  const published=data.filter(p=>p.published);
-  $('events').replaceChildren();
-  if(!published.length) $('events').append(node('p','Nenhum evento publicado ainda.'));
-  for(const p of published) {
-    const article=node('article'), time=node('time',p.event_date.split('-').reverse().join('/'));
-    time.dateTime=p.event_date;
-    const description=node('p',p.description);
-    description.className='description';
-    const gallery=node('div'), downloads=node('ul');
-    gallery.className='gallery';
-    article.append(time,node('h3',p.title),description,gallery,downloads);
-    if(!p.description) description.hidden=true;
-    $('events').append(article);
-    for(const file of p.midia_files) {
-      const link=node('a','Baixar '+file.filename+(file.access_level==='members'?' · Acesso restrito':''));
-      const item=node(file.is_image?'figure':'li');
-      if(file.is_image) {
-        const image=node('img');
-        image.alt=file.filename;
-        image.loading='lazy';
-        const caption=node('figcaption');
-        caption.append(link);
-        item.append(image,caption);
-        gallery.append(item);
-        if(file.path.includes('/github/')) image.src=imageUrl(file.path);
-        else bucket.createSignedUrl(file.path,3600).then(({data})=>{if(data) image.src=data.signedUrl;});
-      } else {
-        item.append(link);
-        downloads.append(item);
-      }
-      if(file.path.includes('/github/')) {
-        link.href=imageUrl(file.path,true);
-        continue;
-      }
-      link.href='#';
-      link.addEventListener('click',async event=>{
-        event.preventDefault();
-        try {
-          const url=unwrap(await bucket.createSignedUrl(file.path,60,{download:file.filename})).signedUrl;
-          const download=node('a');
-          download.href=url;
-          download.click();
-        } catch(error) { showError(error); }
-      });
-    }
+  const season=seasonPicker.value;
+  const years=[...new Set(publishedPosts().map(post=>post.event_date.slice(0,4)))];
+  seasonPicker.replaceChildren(...years.map(year=>new Option(year,year)));
+  if(years.includes(season)) seasonPicker.value=season;
+  $('eventFilters').hidden=!years.length;
+  updateEventOptions();
+}
+function publishedPosts() { return posts.filter(post=>post.published); }
+function updateEventOptions() {
+  const selected=eventPicker.value;
+  const events=publishedPosts().filter(post=>post.event_date.slice(0,4)===seasonPicker.value);
+  eventPicker.replaceChildren(...events.map(post=>new Option(post.title,post.id)));
+  if(events.some(post=>post.id===selected)) eventPicker.value=selected;
+  renderEvent();
+}
+seasonPicker.onchange=updateEventOptions;
+eventPicker.onchange=renderEvent;
+function downloadLink(file) {
+  const link=node('a','Baixar '+file.filename);
+  if(file.path.includes('/github/')) link.href=imageUrl(file.path,true);
+  else {
+    link.href='#';
+    link.onclick=async event=>{
+      event.preventDefault();
+      try {
+        const {signedUrl}=unwrap(await bucket.createSignedUrl(file.path,60,{download:file.filename}));
+        const download=node('a');
+        download.href=signedUrl;
+        download.click();
+      } catch(error) { showError(error); }
+    };
   }
+  return link;
+}
+function renderEvent() {
+  clearInterval(carouselTimer);
+  const root=$('events');
+  root.replaceChildren();
+  const post=publishedPosts().find(item=>item.id===eventPicker.value);
+  if(!post) { root.append(node('p','Nenhum evento publicado ainda.')); return; }
+  const article=node('article'), date=node('time',post.event_date.split('-').reverse().join('/'));
+  date.dateTime=post.event_date;
+  const description=node('p',post.description);
+  description.className='description';
+  article.append(date,node('h3',post.title));
+  if(post.description) article.append(description);
+  const files=[...post.midia_files].sort((a,b)=>a.created_at.localeCompare(b.created_at)||a.id.localeCompare(b.id));
+  const photos=files.filter(file=>file.is_image);
+  if(photos.length) addCarousel(article,photos);
+  else article.append(node('p','Nenhuma foto publicada neste evento.'));
+  const documents=files.filter(file=>!file.is_image);
+  if(documents.length) {
+    const list=node('ul');
+    for(const file of documents) {
+      const item=node('li');
+      item.append(downloadLink(file));
+      if(file.access_level==='members') item.append(' · Acesso restrito');
+      list.append(item);
+    }
+    article.append(node('h4','Materiais do evento'),list);
+  }
+  root.append(article);
+}
+function addCarousel(article,photos) {
+  const region=node('section');
+  region.setAttribute('aria-label','Carrossel de fotos do evento');
+  const stage=node('div'), controls=node('div'), meta=node('div'), counter=node('span');
+  stage.className='photo-stage';
+  controls.className='carousel-controls';
+  meta.className='carousel-meta';
+  const prev=node('button','Anterior'), next=node('button','Próxima'), pause=node('button');
+  controls.append(prev,pause,next);
+  controls.hidden=photos.length<2;
+  region.append(stage,controls,meta);
+  article.append(region);
+  let index=0, revision=0, paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  async function show() {
+    const request=++revision;
+    const photo=photos[index], img=node('img'), message=node('p','Carregando foto…');
+    message.className='photo-message';
+    img.alt=photo.filename;
+    img.hidden=true;
+    img.onload=()=>{img.hidden=false;message.hidden=true;};
+    img.onerror=()=>{message.textContent='Não foi possível exibir esta foto.';};
+    stage.replaceChildren(message,img);
+    counter.textContent='Foto '+(index+1)+' de '+photos.length;
+    meta.replaceChildren(counter,downloadLink(photo));
+    try {
+      const url=photo.path.includes('/github/')?imageUrl(photo.path):unwrap(await bucket.createSignedUrl(photo.path,3600)).signedUrl;
+      if(revision===request) img.src=url;
+    } catch { if(revision===request) message.textContent='Não foi possível exibir esta foto.'; }
+  }
+  function move(step) {
+    index=(index+step+photos.length)%photos.length;
+    void show();
+  }
+  function updateRotation() {
+    clearInterval(carouselTimer);
+    pause.textContent=paused?'Reproduzir':'Pausar';
+    if(!paused && photos.length>1) carouselTimer=setInterval(()=>{if(!document.hidden) move(1);},6000);
+  }
+  function manualMove(step) { paused=true; updateRotation(); move(step); }
+  prev.onclick=()=>manualMove(-1);
+  next.onclick=()=>manualMove(1);
+  pause.onclick=()=>{paused=!paused;updateRotation();};
+  void show();
+  updateRotation();
 }
 async function sessionChanged(session) {
   isAdmin=session ? Boolean(unwrap(await db.from('midia_admins').select('user_id').eq('user_id',session.user.id).maybeSingle())) : false;
@@ -140,15 +203,15 @@ async function sessionChanged(session) {
     $('status').textContent=access?.status==='approved'?'Acesso aos materiais das equipes ativo.':'O acesso aos materiais depende da aprovação.';
   }
 }
-async function run(action) {
+async function run(action, success='Alterações salvas.') {
   if(busy||!isAdmin) return;
   busy=true;
-  for(const control of [...fields,picker]) control.disabled=true;
+  for(const control of [...fields,...photoImport.elements,picker]) control.disabled=true;
   $('status').textContent='Aguarde…';
-  try { await action(); $('status').textContent='Alterações salvas.'; }
+  try { await action(); $('status').textContent=success; }
   catch(error) { showError(error); }
   finally {
-    for(const control of [...fields,picker]) control.disabled=false;
+    for(const control of [...fields,...photoImport.elements,picker]) control.disabled=false;
     busy=false;
   }
 }
@@ -177,46 +240,46 @@ credentials.addEventListener('submit',async event=>{
 editor.addEventListener('submit',event=>{
   event.preventDefault();
   const values={title:fields.title.value.trim(),event_date:fields.event_date.value,description:fields.description.value};
-  const files=[...fields.files.files];
-  const accessLevel=fields.access_level.value;
   const existing=picker.value;
   void run(async()=>{
     const query=existing?db.from('midia_posts').update(values).eq('id',existing):db.from('midia_posts').insert(values);
     const {id}=unwrap(await query.select('id').single());
-    const failed=[];
-    for(const file of files) {
-      const extension=imageTypes[file.type];
-      const looksLikeImage=file.type.startsWith('image/') || /[.](jpe?g|png|webp|gif|avif|heic|heif|svg|bmp|tiff?|ico|jfif|raw|dng)$/i.test(file.name);
-      if(looksLikeImage && !extension) {
-        failed.push(file.name+' (use JPEG, PNG, WebP, GIF ou AVIF)');
-        continue;
-      }
-      if(extension && accessLevel==='members') { failed.push(file.name+' (selecione Público para fotos)'); continue; }
-      const fileId=crypto.randomUUID();
-      const path=extension?id+'/github/'+fileId+'.'+extension:id+'/'+fileId;
-      try {
-        if(extension) await writeImage(path,'POST',file);
-        else unwrap(await bucket.upload(path,file,{contentType:'application/octet-stream'}));
-        const {error}=await db.from('midia_files').insert({post_id:id,path,filename:file.name,is_image:Boolean(extension),access_level:accessLevel});
-        if(error) {
-          try {
-            if(extension) await writeImage(path,'DELETE');
-            else unwrap(await bucket.remove([path]));
-          } catch { throw new Error(error.message+' · falha ao remover o envio parcial'); }
-          throw error;
-        }
-      } catch(error) { failed.push(file.name+' ('+error.message+')'); }
-    }
     await refresh();
     picker.value=id;
     updateEditor();
-    if(failed.length) throw new Error('A postagem foi salva, mas estes arquivos não foram anexados: '+failed.join(', '));
   });
+});
+photoImport.addEventListener('submit',event=>{
+  event.preventDefault();
+  const id=picker.value;
+  const photos=[...photoImport.elements.photos.files];
+  if(!id||!photos.length) return;
+  void run(async()=>{
+    const failed=[];
+    for(const photo of photos) {
+      const extension=imageTypes[photo.type];
+      if(!extension) { failed.push(photo.name+' (use JPEG, PNG, WebP, GIF ou AVIF)'); continue; }
+      if(photo.size>8*1024*1024) { failed.push(photo.name+' (limite de 8 MB)'); continue; }
+      const path=id+'/github/'+crypto.randomUUID()+'.'+extension;
+      try {
+        await writeImage(path,'POST',photo);
+        const {error}=await db.from('midia_files').insert({post_id:id,path,filename:photo.name,is_image:true,access_level:'public'});
+        if(error) {
+          try { await writeImage(path,'DELETE'); }
+          catch { throw new Error(error.message+' · falha ao remover o envio parcial'); }
+          throw error;
+        }
+      } catch(error) { failed.push(photo.name+' ('+error.message+')'); }
+    }
+    if(failed.length===photos.length) throw new Error('Nenhuma foto importada: '+failed.join(', '));
+    await refresh();
+    if(failed.length) throw new Error((photos.length-failed.length)+' foto(s) importada(s). Falhas: '+failed.join(', '));
+  }, photos.length===1?'Foto importada.':photos.length+' fotos importadas.');
 });
 $('toggle').addEventListener('click',()=>void run(async()=>{
   const post=posts.find(p=>p.id===picker.value);
   if(!post) return;
-  if(fields.files.files.length) throw new Error('Clique em Salvar alterações para enviar os arquivos antes de publicar.');
+  if(photoImport.elements.photos.files.length) throw new Error('Clique em Importar fotos para enviar os arquivos antes de publicar.');
   unwrap(await db.from('midia_posts').update({published:!post.published}).eq('id',post.id).select('id').single());
   await refresh();
 }));

@@ -19,7 +19,7 @@
 <button id="save">Salvar rascunho</button>
 <button id="toggle" type="button" hidden></button>
 </form>
-<form id="photoImport" hidden><label>Fotos do evento <input name="photos" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple required></label><button>Importar fotos</button></form>
+<form id="photoImport" hidden><label>Fotos do evento <input name="photos" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple required></label><button>Importar fotos</button><p id="photoProgress" role="status"></p></form>
 <h2>Solicitações de acesso</h2><div id="requests"></div>
 </section>
 <section aria-labelledby="events-title"><h2 id="events-title">Temporadas de Mato Grosso</h2><div class="event-filters" id="eventFilters" hidden><label>Temporada <select id="season"></select></label><label>Evento <select id="event"></select></label></div><div id="events">Carregando eventos…</div></section>
@@ -49,7 +49,13 @@ async function writeImage(path,method,file) {
   if(!session) throw new Error('Faça login novamente.');
   const headers={Authorization:'Bearer '+session.access_token};
   if(file) headers['Content-Type']=file.type;
-  const response=await fetch(imageUrl(path),{method,headers,body:file});
+  let response;
+  try {
+    response=await fetch(imageUrl(path),{method,headers,body:file,signal:AbortSignal.timeout(90000)});
+  } catch(error) {
+    if(error.name==='TimeoutError') throw new Error('O envio demorou demais. Confira a galeria antes de reenviar.');
+    throw new Error('Não foi possível conectar ao serviço de imagens. Confira a conexão e tente novamente.');
+  }
   if(!response.ok) throw new Error((await response.json().catch(()=>null))?.error || 'Falha ao acessar o GitHub.');
 }
 const $=id=>document.getElementById(id);
@@ -75,7 +81,7 @@ function updateEditor() {
 }
 async function refresh() {
   const revision=++generation;
-  const data=unwrap(await db.from('midia_posts').select('*, midia_files(*)').order('event_date',{ascending:false}).order('created_at',{ascending:false}));
+  const data=unwrap(await db.from('midia_posts').select('*, midia_files(*)').order('event_date',{ascending:false}).order('created_at',{ascending:false}).abortSignal(AbortSignal.timeout(20000)));
   if(revision!==generation) return;
   posts=data;
   const selected=picker.value;
@@ -254,26 +260,36 @@ photoImport.addEventListener('submit',event=>{
   const id=picker.value;
   const photos=[...photoImport.elements.photos.files];
   if(!id||!photos.length) return;
+  const progress=$('photoProgress');
   void run(async()=>{
     const failed=[];
-    for(const photo of photos) {
-      const extension=imageTypes[photo.type];
-      if(!extension) { failed.push(photo.name+' (use JPEG, PNG, WebP, GIF ou AVIF)'); continue; }
-      if(photo.size>8*1024*1024) { failed.push(photo.name+' (limite de 8 MB)'); continue; }
-      const path=id+'/github/'+crypto.randomUUID()+'.'+extension;
-      try {
-        await writeImage(path,'POST',photo);
-        const {error}=await db.from('midia_files').insert({post_id:id,path,filename:photo.name,is_image:true,access_level:'public'});
-        if(error) {
-          try { await writeImage(path,'DELETE'); }
-          catch { throw new Error(error.message+' · falha ao remover o envio parcial'); }
-          throw error;
-        }
-      } catch(error) { failed.push(photo.name+' ('+error.message+')'); }
+    try {
+      for(const [index,photo] of photos.entries()) {
+        progress.textContent="Enviando "+(index+1)+" de "+photos.length+" ao GitHub · "+photo.name;
+        const extension=imageTypes[photo.type];
+        if(!extension) { failed.push(photo.name+' (use JPEG, PNG, WebP, GIF ou AVIF)'); continue; }
+        if(photo.size>8*1024*1024) { failed.push(photo.name+' (limite de 8 MB)'); continue; }
+        const path=id+'/github/'+crypto.randomUUID()+'.'+extension;
+        try {
+          await writeImage(path,'POST',photo);
+          progress.textContent='Vinculando foto '+(index+1)+' de '+photos.length+' ao evento…';
+          const {error}=await db.from('midia_files').insert({post_id:id,path,filename:photo.name,is_image:true,access_level:'public'}).abortSignal(AbortSignal.timeout(20000));
+          if(error) {
+            if(!error.code) throw new Error('Não foi possível confirmar o vínculo. Confira o evento antes de reenviar.');
+            try { await writeImage(path,'DELETE'); }
+            catch { throw new Error(error.message+' · falha ao remover o envio parcial'); }
+            throw error;
+          }
+        } catch(error) { failed.push(photo.name+' ('+error.message+')'); }
+      }
+      if(failed.length===photos.length) throw new Error('Nenhuma foto importada: '+failed.join(', '));
+      await refresh();
+      if(failed.length) throw new Error((photos.length-failed.length)+' foto(s) importada(s). Falhas: '+failed.join(', '));
+    } catch(error) {
+      progress.textContent=error.message;
+      throw error;
     }
-    if(failed.length===photos.length) throw new Error('Nenhuma foto importada: '+failed.join(', '));
-    await refresh();
-    if(failed.length) throw new Error((photos.length-failed.length)+' foto(s) importada(s). Falhas: '+failed.join(', '));
+    progress.textContent=photos.length===1?'Foto importada.':photos.length+' fotos importadas.';
   }, photos.length===1?'Foto importada.':photos.length+' fotos importadas.');
 });
 $('toggle').addEventListener('click',()=>void run(async()=>{

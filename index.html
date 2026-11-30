@@ -27,9 +27,12 @@
 <footer>FIRST Robotics Competition · Mato Grosso</footer>
 <dialog id="login"><form id="credentials"><h2>Entrar no FRCMT</h2><label>E-mail <input name="email" type="email" autocomplete="username" required></label><label>Senha <input name="password" type="password" autocomplete="current-password" required></label><p id="loginError" role="status"></p><button>Entrar</button><button id="closeLogin" type="button">Cancelar</button></form></dialog>
 <dialog id="requestDialog"><form id="requestForm"><h2>Solicitar acesso</h2><p>Após aprovação, você recebe um convite por e-mail para definir sua senha.</p><label>E-mail <input name="email" type="email" maxlength="254" required></label><label>Número da equipe <input name="team" type="number" min="1" max="999999" required></label><label>Função na equipe <input name="team_role" maxlength="90" required></label><p id="requestStatus" role="status"></p><button>Enviar solicitação</button><button type="button" id="closeRequest">Fechar</button></form></dialog>
+<dialog id="activationDialog"><h2>Link de ativação</h2><p>Envie este link de uso único somente à pessoa aprovada. Ela vai usá-lo para criar a própria senha.</p><label>Link <input id="activationLink" readonly></label><p id="activationStatus" role="status"></p><button id="copyActivation">Copiar link</button> <button id="closeActivation">Fechar</button></dialog>
 <dialog id="passwordDialog"><form id="passwordForm"><h2>Definir senha</h2><label>Nova senha <input name="password" type="password" autocomplete="new-password" minlength="8" required></label><p id="passwordStatus" role="status"></p><button>Salvar senha</button></form></dialog>
 <script type="module">
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.98.0/+esm';
+const activationToken=new URLSearchParams(location.hash.slice(1)).get('frcmt_invite');
+if(activationToken) history.replaceState(null,'',location.pathname+location.search);
 const inviteMode=['invite','recovery'].includes(new URLSearchParams(location.hash.slice(1)).get('type'));
 const db=createClient('https://qskhoignhksxjfvceaql.supabase.co','sb_publishable_Y-5L6a_8Q4BIXVF9pZ4e4g_eQFrSvYj');
 const bucket=db.storage.from('frcmt-midia');
@@ -255,7 +258,7 @@ async function refreshRequests() {
     }
     async function decide(status) {
       unwrap(await db.from('midia_access_requests').update({status}).eq('id',row.id).eq('status',row.status).select('id').single());
-      $('status').textContent=status==='approved'?'Solicitação aprovada. Clique em Enviar convite.':'Solicitação recusada.';
+      $('status').textContent=status==='approved'?'Solicitação aprovada. Envie o convite por e-mail ou gere o link de ativação.':'Solicitação recusada.';
     }
     if(row.status!=='approved') action('Aprovar',()=>decide('approved'));
     if(row.status!=='rejected') action('Recusar',()=>decide('rejected'));
@@ -265,6 +268,16 @@ async function refreshRequests() {
       const res=await fetch('https://qskhoignhksxjfvceaql.supabase.co/functions/v1/frcmt-invite',{method:'POST',headers:{Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify({id:row.id})});
       if(!res.ok) throw new Error((await res.json().catch(()=>null))?.error || 'Não foi possível enviar o convite.');
       $('status').textContent='Convite enviado.';
+    });
+    if(row.status==='approved') action('Gerar link de ativação',async()=>{
+      const {session}=unwrap(await db.auth.getSession());
+      if(!session) throw new Error('Faça login novamente.');
+      const response=await fetch('https://qskhoignhksxjfvceaql.supabase.co/functions/v1/frcmt-invite',{method:'POST',headers:{Authorization:'Bearer '+session.access_token,'Content-Type':'application/json','X-FRCMT-Activation':'manual'},body:JSON.stringify({id:row.id})});
+      const result=await response.json().catch(()=>null);
+      if(!response.ok || !result?.link) throw new Error(result?.error || 'Não foi possível gerar o link de ativação.');
+      $('activationStatus').textContent='';
+      $('activationLink').value=result.link;
+      $('activationDialog').showModal();
     });
     $('requests').append(container);
   }
@@ -282,11 +295,28 @@ $('passwordForm').onsubmit=async event=>{
   } catch(error) { $('passwordStatus').textContent=error.message; }
   finally { button.disabled=false; }
 };
+$('copyActivation').onclick=async()=>{
+  const input=$('activationLink');
+  try { await navigator.clipboard.writeText(input.value); $('activationStatus').textContent='Link copiado.'; }
+  catch { input.select(); $('activationStatus').textContent='Copie o link selecionado.'; }
+};
+$('closeActivation').onclick=()=>$('activationDialog').close();
+$('activationDialog').addEventListener('close',()=>$('activationLink').value='');
 try {
-  const {session}=unwrap(await db.auth.getSession());
-  await sessionChanged(session);
-  if(inviteMode && session) $('passwordDialog').showModal();
+  if(activationToken) {
+    const {data,error}=await db.auth.verifyOtp({token_hash:activationToken,type:'invite'});
+    if(error || !data.session) {
+      await sessionChanged(unwrap(await db.auth.getSession()).session);
+      throw new Error('O link de ativação está inválido, expirado ou já foi usado.');
+    }
+    await sessionChanged(data.session);
+    $('passwordDialog').showModal();
+  } else {
+    const {session}=unwrap(await db.auth.getSession());
+    await sessionChanged(session);
+    if(inviteMode && session) $('passwordDialog').showModal();
+  }
 }
-catch(error) { $('events').replaceChildren(); showError(error); }
+catch(error) { if($('events').textContent==='Carregando eventos…') $('events').replaceChildren(); showError(error); }
 </script>
 </html>

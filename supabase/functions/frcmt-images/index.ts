@@ -16,7 +16,8 @@ Deno.serve(async req=>{
     const headers={apikey:key,...(caller?{authorization:caller}:{})};
     const url=new URL(req.url);
     const path=url.searchParams.get("path")??"";
-    if(!pathPattern.test(path)) return json(400,{error:"Caminho de imagem inválido."});
+    const connectionCheck=req.method==="POST" && url.searchParams.get("check")==="1";
+    if(!connectionCheck && !pathPattern.test(path)) return json(400,{error:"Caminho de imagem inválido."});
     const extension=path.split(".").pop()!;
     if(req.method==="GET"){
       const query=new URLSearchParams({select:"filename",path:"eq."+path,is_image:"eq.true"});
@@ -29,8 +30,10 @@ Deno.serve(async req=>{
       if(!caller || !(await fetchWithDeadline(project+"/auth/v1/user",{headers})).ok) return json(401,{error:"Faça login novamente."});
       const access=await fetchWithDeadline(project+"/rest/v1/midia_admins?select=user_id&limit=1",{headers});
       if(!access.ok || !(await access.json()).length) return json(403,{error:"Apenas administradores podem enviar imagens."});
-      const post=await fetchWithDeadline(project+"/rest/v1/midia_posts?select=id&id=eq."+path.split("/")[0],{headers});
-      if(!post.ok || !(await post.json()).length) return json(404,{error:"Publicação inexistente."});
+      if(!connectionCheck){
+        const post=await fetchWithDeadline(project+"/rest/v1/midia_posts?select=id&id=eq."+path.split("/")[0],{headers});
+        if(!post.ok || !(await post.json()).length) return json(404,{error:"Publicação inexistente."});
+      }
     }else return json(405,{error:"Método inválido."});
     const token=Deno.env.get("FRCMT_GITHUB_TOKEN")?.trim();
     const repo=Deno.env.get("FRCMT_GITHUB_IMAGE_REPO")?.trim();
@@ -50,6 +53,7 @@ Deno.serve(async req=>{
     if(repoResponse.status===403 || repoResponse.status===404) return json(503,{error:"O token não conseguiu acessar o repositório de imagens. Confira o nome do repositório e o acesso do token."});
     if(!repoResponse.ok) return json(502,{error:"O GitHub não conseguiu consultar o repositório agora."});
     if((await repoResponse.json()).private!==true) return json(503,{error:"O repositório de imagens precisa ser privado."});
+    if(connectionCheck) return json(200,{ok:true});
     if(req.method==="DELETE"){
       const current=await fetchWithDeadline(api,{headers:gh});
       if(current.status===404) return json(200,{ok:true});

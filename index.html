@@ -5,24 +5,27 @@
 <title>FRCMT | Galeria de Eventos</title>
 <style>
 :root{font:17px system-ui;color:#172a26;background:#edf2ee;--green:#00483a;--line:#cfdbd3}*{box-sizing:border-box}body{margin:0}header{background:#092c25;color:white}nav,main,.hero,footer{max-width:1120px;margin:auto;padding:1rem clamp(1rem,4vw,2.5rem)}nav{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff29}nav strong{font-size:1.2rem;letter-spacing:.14em}button,a{touch-action:manipulation}button{border:1px solid transparent;border-radius:.5rem;padding:.55rem .85rem;font:inherit;cursor:pointer;background:var(--green);color:white}button:disabled{opacity:.6;cursor:wait}nav button{background:transparent;border-color:#a5c3b4}.hero{padding-block:3.5rem;background:radial-gradient(ellipse at right,#166c4b,transparent 66%)}h1{font-size:clamp(2.6rem,7vw,5.6rem);line-height:.95;letter-spacing:-.065em;margin:.25em 0}.hero p{color:#cce1d5;margin-bottom:0}h2,h3{line-height:1.12}article,section.panel{background:white;border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,3vw,1.6rem);margin:1rem 0}article h3{margin:.45rem 0;font-size:1.6rem}time{color:#466057}p.description{white-space:pre-wrap;overflow-wrap:anywhere}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:.8rem}.gallery figure{margin:0;min-width:0}.gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:.6rem;background:#dfe8e0}figcaption{margin-top:.35rem}li{margin:.45rem 0}input,textarea,select{display:block;width:100%;padding:.55rem;border:1px solid #a4b6ad;border-radius:.4rem;font:inherit}label{display:block;margin:.7rem 0}form{max-width:42rem}form button{margin:.4rem .3rem .4rem 0}#status{min-height:1.5rem;color:#794018}footer{color:#466057}dialog{max-width:min(95vw,450px);border:1px solid var(--line);border-radius:1rem}dialog::backdrop{background:#092c25a8}a{color:var(--green);overflow-wrap:anywhere}
-.hero{position:relative;isolation:isolate;overflow:hidden;background:#092c25}.mt-flag{position:absolute;inset:0 0 0 auto;width:min(80%,690px);height:100%;z-index:-1;opacity:.64}.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#092c25 24%,#092c25d9 47%,#092c2540);z-index:-1}.nav-actions{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:end}.request-row{border-top:1px solid var(--line);padding:.75rem 0;overflow-wrap:anywhere}.request-row button{margin:.3rem}.file-label{font-size:.9rem;color:#466057}.event-filters{display:grid;grid-template-columns:minmax(120px,1fr) minmax(180px,3fr);gap:1rem}.event-filters[hidden],.carousel-controls[hidden]{display:none}.photo-stage{position:relative;display:grid;place-items:center;background:#102b26;border-radius:.65rem;aspect-ratio:16/9;overflow:hidden}.photo-stage img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain}.photo-message{color:white;padding:1rem;text-align:center}.carousel-controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.65rem;margin:.7rem 0}.carousel-meta{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:.65rem}.carousel-meta a[hidden]{display:none}@media(max-width:440px){.event-filters{grid-template-columns:1fr;gap:0}}</style>
-<header><nav><strong>FRCMT</strong><div class="nav-actions"><button id="requestAccess">Solicitar acesso</button><button id="account">Entrar</button></div></nav><div class="hero"><svg class="mt-flag" aria-hidden="true" viewBox="0 0 900 630" preserveAspectRatio="xMidYMid slice"><path fill="#002776" d="M0 0h900v630H0z"/><path fill="#fff" d="M450 45 855 315 450 585 45 315z"/><circle cx="450" cy="315" r="155" fill="#009739"/><path fill="#ffdf00" d="m450 190 29 86h90l-73 53 28 86-74-53-74 53 28-86-73-53h90z"/></svg><h1>Galeria de Eventos</h1><p>Fotos, projetos e materiais dos eventos de robótica de Mato Grosso para inspirar outras equipes do estado.</p></div></header>
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#092c25}.mt-flag{position:absolute;inset:0 0 0 auto;width:min(80%,690px);height:100%;z-index:-1;opacity:.64}.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#092c25 24%,#092c25d9 47%,#092c2540);z-index:-1}.nav-actions{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:end}.request-row{border-top:1px solid var(--line);padding:.75rem 0;overflow-wrap:anywhere}.request-row button{margin:.3rem}.file-label{font-size:.9rem;color:#466057}.event-filters{display:grid;grid-template-columns:minmax(120px,1fr) minmax(180px,3fr);gap:1rem}.event-filters[hidden],.carousel-controls[hidden]{display:none}.photo-stage{position:relative;display:grid;place-items:center;background:#102b26;border-radius:.65rem;aspect-ratio:16/9;overflow:hidden}.photo-stage img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain}.photo-message{color:white;padding:1rem;text-align:center}.carousel-controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.65rem;margin:.7rem 0}.carousel-meta{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:.65rem}.carousel-meta a[hidden]{display:none}@media(max-width:440px){.event-filters{grid-template-columns:1fr;gap:0}}
+:root{color-scheme:dark;--line:#2e5058;--green:#118663;color:#eaf5f4;background:#071522}body{background:radial-gradient(ellipse at 75% 0%,#12394c,transparent 55%),#071522;min-height:100vh}header{background:#071724}nav{gap:1rem;flex-wrap:wrap}nav strong{color:#d4fff0}nav button,nav a{color:#dceff7}nav a,.hero a{display:inline-block;text-decoration:none;padding:.55rem .8rem;border:1px solid #3d6f78;border-radius:.5rem}nav a[hidden]{display:none}nav a[aria-current="page"],.hero a{color:#081826;background:#e8cf6a;border-color:#e8cf6a;font-weight:700}.brand{display:flex;align-items:center;gap:.65rem}.version{font-size:.8rem;border:1px solid #3d6f78;border-radius:2rem;padding:.15rem .55rem;color:#d0e7ed}.hero{background:#091d31}.hero::after{background:linear-gradient(90deg,#091d31 20%,#091d31d9 48%,#091d3140)}.hero p{max-width:37rem;margin-block-end:1rem}.mt-flag{opacity:.8}article,section.panel{background:linear-gradient(150deg,#102836,#0a1e2d);border-color:var(--line)}input,textarea,select{color:#eaf5f4;background:#081e2b;border-color:#41616c}time,footer,.file-label{color:#a1c4cc}#status{color:#ffe38c}a{color:#83f0c3}.danger{background:#722638}.upload-panel{margin-top:1.25rem;padding:1rem;border:1px dashed #4d8a82;border-radius:.65rem;background:#0a2331}.upload-panel[hidden]{display:none}.admin-photo-list{list-style:none;padding:0}.admin-photo-list li{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.5rem 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.admin-photo-list button{flex:none}.admin-actions{display:flex;gap:.6rem;flex-wrap:wrap}dialog{background:#102836;color:#eaf5f4}
+.photo-drop{padding:1rem;border:1px dashed #5a9d94;border-radius:.55rem}.photo-drop[data-dragging]{background:#163d43;border-color:#e8cf6a}.photo-drop input{margin-top:.55rem}</style>
+<header><nav><div class="brand"><strong>FRCMT</strong><span class="version" aria-label="Versão do site">v1.1.0</span></div><div class="nav-actions"><a id="homeTab" href="#inicio">Início</a><a id="galleryTab" href="#galeria">Galeria</a><a id="adminTab" href="#gerenciar" hidden>Gerenciar</a><button id="requestAccess">Solicitar acesso</button><button id="account">Entrar</button></div></nav><div id="homeView" class="hero"><svg class="mt-flag" aria-hidden="true" viewBox="0 0 900 630" preserveAspectRatio="xMidYMid slice"><path fill="#002776" d="M0 0h900v630H0z"/><path fill="#fff" d="M450 45 855 315 450 585 45 315z"/><circle cx="450" cy="315" r="155" fill="#009739"/><path fill="#ffdf00" d="m450 190 29 86h90l-73 53 28 86-74-53-74 53 28-86-73-53h90z"/></svg><h1>Galeria de Eventos</h1><p>Fotos, projetos e materiais dos eventos de robótica de Mato Grosso para inspirar outras equipes do estado.</p><a href="#galeria">Explorar galeria</a></div></header>
 <main>
 <p id="status" role="status"></p>
 <section id="admin" class="panel" hidden>
-<h2>Publicações</h2>
+<h2>Gerenciar eventos</h2><label>Temporada <input id="adminSeason" type="number" min="1992" max="2200" step="1" required></label>
 <label>Publicação <select id="selection"></select></label>
 <form id="editor">
-<label>Título <input name="title" required maxlength="160"></label>
-<label>Data do evento <input name="event_date" type="date" required></label>
+<label>Nome do evento <input name="title" required maxlength="160"></label>
+<label>Data do evento <input name="event_date" type="date"></label>
 <label>Descrição <textarea name="description" rows="4" maxlength="12000"></textarea></label>
 <button id="save">Salvar rascunho</button>
 <button id="toggle" type="button" hidden></button>
+<button id="removeEvent" type="button" class="danger" hidden>Excluir evento</button>
 </form>
-<form id="photoImport" hidden><label>Fotos do evento <input name="photos" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/heic,image/heif,.heic,.heif" multiple required></label><button>Importar fotos</button> <button type="button" id="checkPhotoConnection">Testar conexão</button><p id="photoProgress" role="status"></p></form>
+<form id="photoImport" class="upload-panel" hidden><h3>Fotos do evento</h3><label id="photoDrop" class="photo-drop">Arraste fotos aqui ou escolha os arquivos <input name="photos" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/heic,image/heif,.heic,.heif" multiple required></label><p id="photoSelection" class="file-label"></p><button>Importar fotos</button> <button type="button" id="checkPhotoConnection">Testar conexão</button><p id="photoProgress" role="status"></p><ul id="adminPhotos" class="admin-photo-list"></ul></form>
 <h2>Solicitações de acesso</h2><div id="requests"></div>
 </section>
-<section aria-labelledby="events-title"><h2 id="events-title">Temporadas de Mato Grosso</h2><div class="event-filters" id="eventFilters" hidden><label>Temporada <select id="season"></select></label><label>Evento <select id="event"></select></label></div><div id="events">Carregando eventos…</div></section>
+<section id="galleryView" aria-labelledby="events-title" hidden><h2 id="events-title">Temporadas de Mato Grosso</h2><div class="event-filters" id="eventFilters" hidden><label>Temporada <select id="season"></select></label><label>Evento <select id="event"></select></label></div><div id="events">Carregando eventos…</div></section>
 </main>
 <footer>FIRST Robotics Competition · Mato Grosso</footer>
 <dialog id="login"><form id="credentials"><h2>Entrar no FRCMT</h2><label>E-mail <input name="email" type="email" autocomplete="username" required></label><label>Senha <input name="password" type="password" autocomplete="current-password" required></label><p id="loginError" role="status"></p><button>Entrar</button><button id="closeLogin" type="button">Cancelar</button></form></dialog>
@@ -45,7 +48,7 @@ function imageUrl(path,download=false) {
   if(download) url.searchParams.set('download','1');
   return url.href;
 }
-async function writeImage(path,method,file) {
+async function writeImage(path,method,file,scope) {
   const {session}=unwrap(await db.auth.getSession());
   if(!session) throw new Error('Faça login novamente.');
   const headers={Authorization:'Bearer '+session.access_token,apikey:publishableKey};
@@ -53,7 +56,9 @@ async function writeImage(path,method,file) {
   let response;
   try {
     const target=path?imageUrl(path):imageEndpoint+'?check=1';
-    response=await fetch(target,{method,headers,body:file,signal:AbortSignal.timeout(file?45000:25000)});
+    const url=new URL(target);
+    if(scope) url.searchParams.set('scope',scope);
+    response=await fetch(url,{method,headers,body:file,signal:AbortSignal.timeout(scope?90000:file?45000:25000)});
   } catch(error) {
     if(error.name==='TimeoutError') throw new Error('O envio demorou demais. Confira a galeria antes de reenviar.');
     throw new Error('Não foi possível conectar ao serviço de imagens. Confira a conexão e tente novamente.');
@@ -61,7 +66,8 @@ async function writeImage(path,method,file) {
   if(!response.ok) throw new Error((await response.json().catch(()=>null))?.error || 'Falha ao acessar o GitHub.');
 }
 const $=id=>document.getElementById(id);
-const editor=$('editor'), picker=$('selection'), credentials=$('credentials');
+const editor=$('editor'), picker=$('selection'), credentials=$('credentials'), adminSeason=$('adminSeason');
+adminSeason.value=new Date().getFullYear();
 const fields=editor.elements;
 const photoImport=$('photoImport'), seasonPicker=$('season'), eventPicker=$('event');
 let carouselTimer, carouselPreview;
@@ -71,6 +77,61 @@ let posts=[], isAdmin=false, signedIn=false, busy=false, generation=0;
 function unwrap({data,error}) { if(error) throw error; return data; }
 function node(tag,value) { const el=document.createElement(tag); if(value) el.textContent=value; return el; }
 function showError(error) { $('status').textContent=error.message || 'Não foi possível concluir a operação.'; }
+function seasonOf(post) { return String(post.season ?? post.event_date?.slice(0,4) ?? ''); }
+function route() {
+  const raw=location.hash.slice(1);
+  const view=raw==='galeria'?'galeria':raw==='gerenciar'&&isAdmin?'gerenciar':'inicio';
+  $('homeView').hidden=view!=='inicio';
+  $('galleryView').hidden=view!=='galeria';
+  $('admin').hidden=view!=='gerenciar';
+  for(const [id,target] of [['homeTab','inicio'],['galleryTab','galeria'],['adminTab','gerenciar']]) {
+    if(view===target) $(id).setAttribute('aria-current','page');
+    else $(id).removeAttribute('aria-current');
+  }
+  if(view==='galeria') renderEvent();
+  else clearInterval(carouselTimer);
+}
+addEventListener('hashchange',route);
+function updateAdminEvents(selected=picker.value) {
+  const events=posts.filter(post=>seasonOf(post)===adminSeason.value);
+  picker.replaceChildren(new Option('Criar novo evento',''),...events.map(p=>new Option(p.title+(p.published?' · Publicado':' · Rascunho'),p.id)));
+  picker.value=events.some(post=>post.id===selected)?selected:'';
+  updateEditor();
+}
+adminSeason.addEventListener('change',()=>updateAdminEvents());
+function renderAdminPhotos(post) {
+  const list=$('adminPhotos');
+  list.replaceChildren();
+  for(const photo of post?.midia_files.filter(file=>file.is_image)??[]) {
+    const item=node('li',photo.filename), button=node('button','Excluir foto');
+    button.type='button';
+    button.className='danger';
+    button.setAttribute('aria-label','Excluir foto '+photo.filename);
+    button.onclick=()=>{
+      if(busy||!isAdmin||!confirm('Excluir a foto “'+photo.filename+'” deste evento?')) return;
+      void run(async()=>{
+        if(photo.path.includes('/github/')) await writeImage(photo.path,'DELETE');
+        else unwrap(await bucket.remove([photo.path]));
+        unwrap(await db.from('midia_files').delete().eq('id',photo.id).eq('post_id',post.id));
+        await refresh();
+      },'Foto excluída.');
+    };
+    item.append(button);
+    list.append(item);
+  }
+}
+$('removeEvent').onclick=()=>{
+  const post=posts.find(entry=>entry.id===picker.value);
+  if(busy||!isAdmin||!post||!confirm('Excluir o evento “'+post.title+'” e todos os seus arquivos?')) return;
+  void run(async()=>{
+    $('status').textContent='Removendo a pasta do evento no GitHub…';
+    await writeImage(post.id,'DELETE',undefined,'event');
+    const storagePaths=post.midia_files.filter(file=>!file.path.includes('/github/')).map(file=>file.path);
+    if(storagePaths.length) unwrap(await bucket.remove(storagePaths));
+    unwrap(await db.from('midia_posts').delete().eq('id',post.id).select('id').single());
+    await refresh();
+  },'Evento, pasta e arquivos excluídos.');
+};
 function updateEditor() {
   const post=posts.find(entry=>entry.id===picker.value);
   fields.title.value=post?.title ?? '';
@@ -78,21 +139,21 @@ function updateEditor() {
   fields.description.value=post?.description ?? '';
   photoImport.hidden=!post;
   photoImport.reset();
+  $('photoSelection').textContent='';
+  $('removeEvent').hidden=!post;
+  renderAdminPhotos(post);
   $('save').textContent=post?'Salvar alterações':'Salvar rascunho';
   $('toggle').hidden=!post;
   $('toggle').textContent=post?.published?'Voltar para rascunho':'Publicar';
 }
 async function refresh() {
   const revision=++generation;
-  const data=unwrap(await db.from('midia_posts').select('*, midia_files(*)').order('event_date',{ascending:false}).order('created_at',{ascending:false}).abortSignal(AbortSignal.timeout(20000)));
+  const data=unwrap(await db.from('midia_posts').select('*, midia_files(*)').order('event_date',{ascending:false,nullsFirst:false}).order('created_at',{ascending:false}).abortSignal(AbortSignal.timeout(20000)));
   if(revision!==generation) return;
   posts=data;
-  const selected=picker.value;
-  picker.replaceChildren(new Option('Novo rascunho',''),...data.map(p=>new Option(p.title+(p.published?' · Publicado':' · Rascunho'),p.id)));
-  picker.value=data.some(p=>p.id===selected)?selected:'';
-  updateEditor();
+  updateAdminEvents();
   const season=seasonPicker.value;
-  const years=[...new Set(publishedPosts().map(post=>post.event_date.slice(0,4)))];
+  const years=[...new Set(publishedPosts().map(seasonOf).filter(Boolean))].sort((a,b)=>Number(b)-Number(a));
   seasonPicker.replaceChildren(...years.map(year=>new Option(year,year)));
   if(years.includes(season)) seasonPicker.value=season;
   $('eventFilters').hidden=!years.length;
@@ -101,10 +162,10 @@ async function refresh() {
 function publishedPosts() { return posts.filter(post=>post.published); }
 function updateEventOptions() {
   const selected=eventPicker.value;
-  const events=publishedPosts().filter(post=>post.event_date.slice(0,4)===seasonPicker.value);
+  const events=publishedPosts().filter(post=>seasonOf(post)===seasonPicker.value);
   eventPicker.replaceChildren(...events.map(post=>new Option(post.title,post.id)));
   if(events.some(post=>post.id===selected)) eventPicker.value=selected;
-  renderEvent();
+  if(!$('galleryView').hidden) renderEvent();
 }
 seasonPicker.onchange=updateEventOptions;
 eventPicker.onchange=renderEvent;
@@ -133,11 +194,15 @@ function renderEvent() {
   root.replaceChildren();
   const post=publishedPosts().find(item=>item.id===eventPicker.value);
   if(!post) { root.append(node('p','Nenhum evento publicado ainda.')); return; }
-  const article=node('article'), date=node('time',post.event_date.split('-').reverse().join('/'));
-  date.dateTime=post.event_date;
+  const article=node('article');
+  if(post.event_date) {
+    const date=node('time',post.event_date.split('-').reverse().join('/'));
+    date.dateTime=post.event_date;
+    article.append(date);
+  }
   const description=node('p',post.description);
   description.className='description';
-  article.append(date,node('h3',post.title));
+  article.append(node('h3',post.title));
   if(post.description) article.append(description);
   const files=[...post.midia_files].sort((a,b)=>a.created_at.localeCompare(b.created_at)||a.id.localeCompare(b.id));
   const photos=files.filter(file=>file.is_image);
@@ -237,11 +302,12 @@ function addCarousel(article,photos) {
 }
 async function sessionChanged(session) {
   isAdmin=session ? Boolean(unwrap(await db.from('midia_admins').select('user_id').eq('user_id',session.user.id).maybeSingle())) : false;
-  $('admin').hidden=!isAdmin;
+  $('adminTab').hidden=!isAdmin;
   signedIn=Boolean(session);
   $('account').textContent=signedIn?'Sair':'Entrar';
   $('requestAccess').hidden=signedIn;
   await refresh();
+  route();
   if(isAdmin) await refreshRequests();
   else if(session) {
     const access=unwrap(await db.from('midia_access_requests').select('status').eq('email',session.user.email.toLowerCase()).maybeSingle());
@@ -251,12 +317,12 @@ async function sessionChanged(session) {
 async function run(action, success='Alterações salvas.') {
   if(busy||!isAdmin) return;
   busy=true;
-  for(const control of [...fields,...photoImport.elements,picker]) control.disabled=true;
+  for(const control of [...fields,...photoImport.elements,picker,adminSeason]) control.disabled=true;
   $('status').textContent='Aguarde…';
   try { await action(); $('status').textContent=success; }
   catch(error) { showError(error); }
   finally {
-    for(const control of [...fields,...photoImport.elements,picker]) control.disabled=false;
+    for(const control of [...fields,...photoImport.elements,picker,adminSeason]) control.disabled=false;
     busy=false;
   }
 }
@@ -284,14 +350,15 @@ credentials.addEventListener('submit',async event=>{
 });
 editor.addEventListener('submit',event=>{
   event.preventDefault();
-  const values={title:fields.title.value.trim(),event_date:fields.event_date.value,description:fields.description.value};
+  if(!adminSeason.reportValidity()) return;
+  const values={title:fields.title.value.trim(),season:Number(adminSeason.value),event_date:fields.event_date.value||null,description:fields.description.value};
   const existing=picker.value;
   void run(async()=>{
     const query=existing?db.from('midia_posts').update(values).eq('id',existing):db.from('midia_posts').insert(values);
     const {id}=unwrap(await query.select('id').single());
     await refresh();
-    picker.value=id;
-    updateEditor();
+    updateAdminEvents(id);
+    photoImport.elements.photos.focus();
   });
 });
 $('checkPhotoConnection').onclick=()=>{
@@ -307,6 +374,24 @@ $('checkPhotoConnection').onclick=()=>{
     }
   },'Conexão com o repositório verificada.');
 };
+const photoInput=photoImport.elements.photos, photoDrop=$('photoDrop');
+function showFileSelection() {
+  const count=photoInput.files.length;
+  $('photoSelection').textContent=count?count+' foto(s) selecionada(s) para este evento.':'';
+}
+photoInput.addEventListener('change',showFileSelection);
+photoDrop.addEventListener('dragover',event=>{
+  event.preventDefault();
+  if(!busy) photoDrop.dataset.dragging='';
+});
+photoDrop.addEventListener('dragleave',()=>delete photoDrop.dataset.dragging);
+photoDrop.addEventListener('drop',event=>{
+  event.preventDefault();
+  delete photoDrop.dataset.dragging;
+  if(busy||!event.dataTransfer?.files.length) return;
+  photoInput.files=event.dataTransfer.files;
+  showFileSelection();
+});
 photoImport.addEventListener('submit',event=>{
   event.preventDefault();
   const id=picker.value;

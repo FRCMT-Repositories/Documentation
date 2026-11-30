@@ -7,8 +7,8 @@
 :root{font:17px system-ui;color:#172a26;background:#edf2ee;--green:#00483a;--line:#cfdbd3}*{box-sizing:border-box}body{margin:0}header{background:#092c25;color:white}nav,main,.hero,footer{max-width:1120px;margin:auto;padding:1rem clamp(1rem,4vw,2.5rem)}nav{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff29}nav strong{font-size:1.2rem;letter-spacing:.14em}button,a{touch-action:manipulation}button{border:1px solid transparent;border-radius:.5rem;padding:.55rem .85rem;font:inherit;cursor:pointer;background:var(--green);color:white}button:disabled{opacity:.6;cursor:wait}nav button{background:transparent;border-color:#a5c3b4}.hero{padding-block:3.5rem;background:radial-gradient(ellipse at right,#166c4b,transparent 66%)}h1{font-size:clamp(2.6rem,7vw,5.6rem);line-height:.95;letter-spacing:-.065em;margin:.25em 0}.hero p{color:#cce1d5;margin-bottom:0}h2,h3{line-height:1.12}article,section.panel{background:white;border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,3vw,1.6rem);margin:1rem 0}article h3{margin:.45rem 0;font-size:1.6rem}time{color:#466057}p.description{white-space:pre-wrap;overflow-wrap:anywhere}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:.8rem}.gallery figure{margin:0;min-width:0}.gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:.6rem;background:#dfe8e0}figcaption{margin-top:.35rem}li{margin:.45rem 0}input,textarea,select{display:block;width:100%;padding:.55rem;border:1px solid #a4b6ad;border-radius:.4rem;font:inherit}label{display:block;margin:.7rem 0}form{max-width:42rem}form button{margin:.4rem .3rem .4rem 0}#status{min-height:1.5rem;color:#794018}footer{color:#466057}dialog{max-width:min(95vw,450px);border:1px solid var(--line);border-radius:1rem}dialog::backdrop{background:#092c25a8}a{color:var(--green);overflow-wrap:anywhere}
 .hero{position:relative;isolation:isolate;overflow:hidden;background:#092c25}.mt-flag{position:absolute;inset:0 0 0 auto;width:min(80%,690px);height:100%;z-index:-1;opacity:.64}.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#092c25 24%,#092c25d9 47%,#092c2540);z-index:-1}.nav-actions{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:end}.request-row{border-top:1px solid var(--line);padding:.75rem 0;overflow-wrap:anywhere}.request-row button{margin:.3rem}.file-label{font-size:.9rem;color:#466057}.event-filters{display:grid;grid-template-columns:minmax(120px,1fr) minmax(180px,3fr);gap:1rem}.event-filters[hidden],.carousel-controls[hidden]{display:none}.photo-stage{position:relative;display:grid;place-items:center;background:#102b26;border-radius:.65rem;aspect-ratio:16/9;overflow:hidden}.photo-stage img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain}.photo-message{color:white;padding:1rem;text-align:center}.carousel-controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.65rem;margin:.7rem 0}.carousel-meta{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:.65rem}.carousel-meta a[hidden]{display:none}@media(max-width:440px){.event-filters{grid-template-columns:1fr;gap:0}}
 :root{color-scheme:dark;--line:#2e5058;--green:#118663;color:#eaf5f4;background:#071522}body{background:radial-gradient(ellipse at 75% 0%,#12394c,transparent 55%),#071522;min-height:100vh}header{background:#071724}nav{gap:1rem;flex-wrap:wrap}nav strong{color:#d4fff0}nav button,nav a{color:#dceff7}nav a,.hero a{display:inline-block;text-decoration:none;padding:.55rem .8rem;border:1px solid #3d6f78;border-radius:.5rem}nav a[hidden]{display:none}nav a[aria-current="page"],.hero a{color:#081826;background:#e8cf6a;border-color:#e8cf6a;font-weight:700}.brand{display:flex;align-items:center;gap:.65rem}.version{font-size:.8rem;border:1px solid #3d6f78;border-radius:2rem;padding:.15rem .55rem;color:#d0e7ed}.hero{background:#091d31}.hero::after{background:linear-gradient(90deg,#091d31 20%,#091d31d9 48%,#091d3140)}.hero p{max-width:37rem;margin-block-end:1rem}.mt-flag{opacity:.8}article,section.panel{background:linear-gradient(150deg,#102836,#0a1e2d);border-color:var(--line)}input,textarea,select{color:#eaf5f4;background:#081e2b;border-color:#41616c}time,footer,.file-label{color:#a1c4cc}#status{color:#ffe38c}a{color:#83f0c3}.danger{background:#722638}.upload-panel{margin-top:1.25rem;padding:1rem;border:1px dashed #4d8a82;border-radius:.65rem;background:#0a2331}.upload-panel[hidden]{display:none}.admin-photo-list{list-style:none;padding:0}.admin-photo-list li{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.5rem 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.admin-photo-list button{flex:none}.admin-actions{display:flex;gap:.6rem;flex-wrap:wrap}dialog{background:#102836;color:#eaf5f4}
-.photo-drop{padding:1rem;border:1px dashed #5a9d94;border-radius:.55rem}.photo-drop[data-dragging]{background:#163d43;border-color:#e8cf6a}.photo-drop input{margin-top:.55rem}</style>
-<header><nav><div class="brand"><strong>FRCMT</strong><span class="version" aria-label="Versão do site">v1.1.0</span></div><div class="nav-actions"><a id="homeTab" href="#inicio">Início</a><a id="galleryTab" href="#galeria">Galeria</a><a id="adminTab" href="#gerenciar" hidden>Gerenciar</a><button id="requestAccess">Solicitar acesso</button><button id="account">Entrar</button></div></nav><div id="homeView" class="hero"><svg class="mt-flag" aria-hidden="true" viewBox="0 0 900 630" preserveAspectRatio="xMidYMid slice"><path fill="#002776" d="M0 0h900v630H0z"/><path fill="#fff" d="M450 45 855 315 450 585 45 315z"/><circle cx="450" cy="315" r="155" fill="#009739"/><path fill="#ffdf00" d="m450 190 29 86h90l-73 53 28 86-74-53-74 53 28-86-73-53h90z"/></svg><h1>Galeria de Eventos</h1><p>Fotos, projetos e materiais dos eventos de robótica de Mato Grosso para inspirar outras equipes do estado.</p><a href="#galeria">Explorar galeria</a></div></header>
+.photo-drop{padding:1rem;border:1px dashed #5a9d94;border-radius:.55rem}.photo-drop[data-dragging]{background:#163d43;border-color:#e8cf6a}.photo-drop input{margin-top:.55rem}.upload-panel[hidden]{display:none}.event-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}.event-tabs button[aria-pressed="false"]{background:#173746}.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:.8rem}.team-card{border:1px solid var(--line);padding:1rem;border-radius:.7rem}.team-card h4{margin:.2rem 0 .7rem}.result-awards{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+<header><nav><div class="brand"><strong>FRCMT</strong><span class="version" aria-label="Versão do site">v1.2.0</span></div><div class="nav-actions"><a id="homeTab" href="#inicio">Início</a><a id="galleryTab" href="#galeria">Galeria</a><a id="adminTab" href="#gerenciar" hidden>Gerenciar</a><button id="requestAccess">Solicitar acesso</button><button id="account">Entrar</button></div></nav><div id="homeView" class="hero"><svg class="mt-flag" aria-hidden="true" viewBox="0 0 900 630" preserveAspectRatio="xMidYMid slice"><path fill="#002776" d="M0 0h900v630H0z"/><path fill="#fff" d="M450 45 855 315 450 585 45 315z"/><circle cx="450" cy="315" r="155" fill="#009739"/><path fill="#ffdf00" d="m450 190 29 86h90l-73 53 28 86-74-53-74 53 28-86-73-53h90z"/></svg><h1>Galeria de Eventos</h1><p>Fotos, projetos e materiais dos eventos de robótica de Mato Grosso para inspirar outras equipes do estado.</p><a href="#galeria">Explorar galeria</a></div></header>
 <main>
 <p id="status" role="status"></p>
 <section id="admin" class="panel" hidden>
@@ -23,6 +23,10 @@
 <button id="removeEvent" type="button" class="danger" hidden>Excluir evento</button>
 </form>
 <form id="photoImport" class="upload-panel" hidden><h3>Fotos do evento</h3><label id="photoDrop" class="photo-drop">Arraste fotos aqui ou escolha os arquivos <input name="photos" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/heic,image/heif,.heic,.heif" multiple required></label><p id="photoSelection" class="file-label"></p><button>Importar fotos</button> <button type="button" id="checkPhotoConnection">Testar conexão</button><p id="photoProgress" role="status"></p><ul id="adminPhotos" class="admin-photo-list"></ul></form>
+<section id="teamAdmin" class="upload-panel" hidden><h3>Equipes participantes</h3>
+<form id="teamForm"><label>Número da equipe <input name="number" type="number" min="1" max="999999" required></label><label>Nome da equipe <input name="name" maxlength="120"></label><label>Posição final <input name="placement" type="number" min="1" max="999999"></label><label>Títulos e prêmios <textarea name="awards" maxlength="2000" rows="2"></textarea></label><button type="submit">Salvar equipe e resultados</button></form>
+<label>Equipe para importar materiais <select id="teamSelection"></select></label>
+<form id="teamUpload" hidden><p class="file-label">CADs, books e outros arquivos exigem conta aprovada. Até 6 MB por arquivo.</p><label>Tipo <select name="kind"><option value="cad">CAD (.glb)</option><option value="book">Book</option><option value="other">Outro material</option></select></label><label>Arquivos <input name="attachments" type="file" required></label><button>Importar materiais</button></form><ul id="teamFiles" class="admin-photo-list"></ul></section>
 <h2>Solicitações de acesso</h2><div id="requests"></div>
 </section>
 <section id="galleryView" aria-labelledby="events-title" hidden><h2 id="events-title">Temporadas de Mato Grosso</h2><div class="event-filters" id="eventFilters" hidden><label>Temporada <select id="season"></select></label><label>Evento <select id="event"></select></label></div><div id="events">Carregando eventos…</div></section>
@@ -69,6 +73,9 @@ const $=id=>document.getElementById(id);
 const editor=$('editor'), picker=$('selection'), credentials=$('credentials'), adminSeason=$('adminSeason');
 adminSeason.value=new Date().getFullYear();
 const fields=editor.elements;
+const teamForm=$('teamForm'), teamUpload=$('teamUpload'), teamSelection=$('teamSelection');
+const materialLabels={cad:'CAD',book:'Book',other:'Material'};
+let eventTab='photos';
 const photoImport=$('photoImport'), seasonPicker=$('season'), eventPicker=$('event');
 let carouselTimer, carouselPreview;
 let heicModule;
@@ -132,6 +139,115 @@ $('removeEvent').onclick=()=>{
     await refresh();
   },'Evento, pasta e arquivos excluídos.');
 };
+
+function teamLabel(team) {
+  return '#'+team.team_number+(team.team_name?' · '+team.team_name:'');
+}
+let teamEventId;
+function renderTeamAdmin(post) {
+  $('teamAdmin').hidden=!post;
+  const selected=teamEventId===post?.id?teamSelection.value:'';
+  teamEventId=post?.id;
+  const teams=[...(post?.midia_event_teams??[])].sort((a,b)=>a.team_number-b.team_number);
+  teamSelection.replaceChildren(new Option('Cadastrar nova equipe',''),...teams.map(team=>new Option(teamLabel(team),team.team_number)));
+  if(teams.some(team=>String(team.team_number)===selected)) teamSelection.value=selected;
+  updateTeamEditor();
+}
+function updateTeamEditor() {
+  const post=posts.find(entry=>entry.id===picker.value);
+  const team=post?.midia_event_teams.find(entry=>String(entry.team_number)===teamSelection.value);
+  teamForm.reset();
+  teamForm.elements.number.value=team?.team_number??'';
+  teamForm.elements.number.readOnly=Boolean(team);
+  teamForm.elements.name.value=team?.team_name??'';
+  teamForm.elements.placement.value=team?.placement??'';
+  teamForm.elements.awards.value=team?.awards??'';
+  teamUpload.hidden=!team;
+  teamUpload.reset();
+  updateAttachmentInput();
+  const list=$('teamFiles');
+  list.replaceChildren();
+  for(const file of team?post.midia_files.filter(entry=>entry.team_number===team.team_number):[]) {
+    const item=node('li'), label=node('span',materialLabels[file.material_kind]+' · '+file.filename), button=node('button','Excluir');
+    button.type='button';
+    button.className='danger';
+    button.onclick=()=>{
+      if(busy||!isAdmin||!confirm('Excluir “'+file.filename+'” desta equipe?')) return;
+      void run(async()=>{
+        unwrap(await bucket.remove([file.path]));
+        unwrap(await db.from('midia_files').delete().eq('id',file.id).eq('post_id',post.id).select('id').single());
+        await refresh();
+      },'Material excluído.');
+    };
+    item.append(label,button);
+    list.append(item);
+  }
+}
+function updateAttachmentInput() {
+  const cad=teamUpload.elements.kind.value==='cad';
+  const input=teamUpload.elements.attachments;
+  input.value='';
+  input.accept=cad?'.glb':'';
+  input.multiple=!cad;
+}
+teamSelection.onchange=updateTeamEditor;
+teamUpload.elements.kind.onchange=updateAttachmentInput;
+teamForm.onsubmit=event=>{
+  event.preventDefault();
+  const values=Object.fromEntries(new FormData(teamForm));
+  const post_id=picker.value;
+  const team_number=Number(values.number);
+  const row={post_id,team_number,team_name:values.name.trim(),placement:values.placement?Number(values.placement):null,awards:values.awards.trim()};
+  const existing=teamSelection.value;
+  void run(async()=>{
+    const operation=existing?db.from('midia_event_teams').update(row).eq('post_id',post_id).eq('team_number',team_number):db.from('midia_event_teams').insert(row);
+    unwrap(await operation.select('team_number').single());
+    await refresh();
+    teamSelection.value=String(team_number);
+    updateTeamEditor();
+  },'Equipe e resultados salvos.');
+};
+teamUpload.onsubmit=event=>{
+  event.preventDefault();
+  const post_id=picker.value, team_number=Number(teamSelection.value);
+  if(!post_id||!team_number) return;
+  const material_kind=teamUpload.elements.kind.value, files=[...teamUpload.elements.attachments.files];
+  const cad=posts.find(post=>post.id===post_id)?.midia_files.find(file=>file.team_number===team_number&&file.material_kind==='cad');
+  if(material_kind==='cad'&&cad&&!confirm('Substituir o CAD atual desta equipe?')) return;
+  void run(async()=>{
+    const failed=[];
+    for(const file of files) {
+      const path=post_id+'/teams/'+team_number+'/'+crypto.randomUUID();
+      try {
+        if(file.size>6*1024*1024) throw new Error('limite de 6 MB por arquivo');
+        if(material_kind==='cad') {
+          const header=new Uint8Array(await file.slice(0,12).arrayBuffer());
+          if(!/\.glb$/i.test(file.name)||header.length!==12||String.fromCharCode(...header.slice(0,4))!=='glTF'||new DataView(header.buffer).getUint32(4,true)!==2||new DataView(header.buffer).getUint32(8,true)!==file.size) throw new Error('selecione um arquivo .glb válido');
+        }
+        $('status').textContent='Importando '+file.name+' para a equipe #'+team_number+'…';
+        unwrap(await bucket.upload(path,file,{contentType:'application/octet-stream'}));
+        const row={post_id,team_number,material_kind,path,filename:file.name,is_image:false,access_level:'members'};
+        const previous=material_kind==='cad'?cad:null;
+        const operation=previous?db.from('midia_files').update(row).eq('id',previous.id).eq('path',previous.path):db.from('midia_files').insert(row);
+        const {error}=await operation.select('id').single().abortSignal(AbortSignal.timeout(20000));
+        if(error) {
+          if(error.code) {
+            const removed=await bucket.remove([path]);
+            if(removed.error) throw new Error(error.message+' · falha ao remover o arquivo parcial');
+          }
+          throw error;
+        }
+        if(previous) {
+          const removed=await bucket.remove([previous.path]);
+          if(removed.error) throw new Error('O novo CAD foi salvo, mas o arquivo anterior não pôde ser removido.');
+        }
+      } catch(error) {failed.push(file.name+' ('+error.message+')');}
+    }
+    await refresh();
+    if(failed.length) throw new Error('Confira os materiais importados. '+failed.join(', '));
+  },'Materiais da equipe importados.');
+};
+
 function updateEditor() {
   const post=posts.find(entry=>entry.id===picker.value);
   fields.title.value=post?.title ?? '';
@@ -142,13 +258,14 @@ function updateEditor() {
   $('photoSelection').textContent='';
   $('removeEvent').hidden=!post;
   renderAdminPhotos(post);
+  renderTeamAdmin(post);
   $('save').textContent=post?'Salvar alterações':'Salvar rascunho';
   $('toggle').hidden=!post;
   $('toggle').textContent=post?.published?'Voltar para rascunho':'Publicar';
 }
 async function refresh() {
   const revision=++generation;
-  const data=unwrap(await db.from('midia_posts').select('*, midia_files(*)').order('event_date',{ascending:false,nullsFirst:false}).order('created_at',{ascending:false}).abortSignal(AbortSignal.timeout(20000)));
+  const data=unwrap(await db.from('midia_posts').select('*, midia_files(*), midia_event_teams(*)').order('event_date',{ascending:false,nullsFirst:false}).order('created_at',{ascending:false}).abortSignal(AbortSignal.timeout(20000)));
   if(revision!==generation) return;
   posts=data;
   updateAdminEvents();
@@ -168,7 +285,7 @@ function updateEventOptions() {
   if(!$('galleryView').hidden) renderEvent();
 }
 seasonPicker.onchange=updateEventOptions;
-eventPicker.onchange=renderEvent;
+eventPicker.onchange=()=>{eventTab='photos';renderEvent();};
 function downloadLink(file) {
   const link=node('a','Baixar '+file.filename);
   if(file.path.includes('/github/')) link.href=imageUrl(file.path,true);
@@ -204,20 +321,60 @@ function renderEvent() {
   description.className='description';
   article.append(node('h3',post.title));
   if(post.description) article.append(description);
+  const tabs=node('div');
+  tabs.className='event-tabs';
+  for(const [value,label] of [['photos','Fotos do evento'],['teams','Equipes e materiais'],['results','Títulos e posições']]) {
+    const button=node('button',label);
+    button.setAttribute('aria-pressed',String(eventTab===value));
+    button.onclick=()=>{eventTab=value;renderEvent();};
+    tabs.append(button);
+  }
+  article.append(tabs);
   const files=[...post.midia_files].sort((a,b)=>a.created_at.localeCompare(b.created_at)||a.id.localeCompare(b.id));
-  const photos=files.filter(file=>file.is_image);
-  if(photos.length) addCarousel(article,photos);
-  else article.append(node('p','Nenhuma foto publicada neste evento.'));
-  const documents=files.filter(file=>!file.is_image);
-  if(documents.length) {
-    const list=node('ul');
-    for(const file of documents) {
-      const item=node('li');
-      item.append(downloadLink(file));
-      if(file.access_level==='members') item.append(' · Acesso restrito');
-      list.append(item);
+  const teams=[...post.midia_event_teams].sort((a,b)=>a.team_number-b.team_number);
+  if(eventTab==='photos') {
+    const photos=files.filter(file=>file.is_image);
+    if(photos.length) addCarousel(article,photos);
+    else article.append(node('p','Nenhuma foto publicada neste evento.'));
+  } else if(eventTab==='teams') {
+    const grid=node('div');
+    grid.className='team-grid';
+    for(const team of teams) {
+      const card=node('section');
+      card.className='team-card';
+      card.append(node('h4',teamLabel(team)));
+      const materials=files.filter(file=>file.team_number===team.team_number);
+      if(materials.length) {
+        const list=node('ul');
+        for(const file of materials) {
+          const item=node('li',materialLabels[file.material_kind]+' · ');
+          item.append(downloadLink(file));
+          list.append(item);
+        }
+        card.append(list);
+      } else card.append(node('p','Nenhum material disponível para esta equipe no seu acesso.'));
+      grid.append(card);
     }
-    article.append(node('h4','Materiais do evento'),list);
+    article.append(teams.length?grid:node('p','Nenhuma equipe cadastrada neste evento.'));
+    const existing=files.filter(file=>!file.is_image&&file.team_number==null);
+    if(existing.length) {
+      const list=node('ul');
+      for(const file of existing) {const item=node('li');item.append(downloadLink(file));list.append(item);}
+      article.append(node('h4','Materiais gerais do evento'),list);
+    }
+  } else {
+    const ranked=teams.filter(team=>team.placement||team.awards.trim()).sort((a,b)=>(a.placement??Infinity)-(b.placement??Infinity)||a.team_number-b.team_number);
+    const grid=node('div');
+    grid.className='team-grid';
+    for(const team of ranked) {
+      const card=node('section');
+      card.className='team-card';
+      card.append(node('h4',teamLabel(team)));
+      if(team.placement) card.append(node('p',team.placement+'º lugar'));
+      if(team.awards.trim()) {const awards=node('p',team.awards);awards.className='result-awards';card.append(awards);}
+      grid.append(card);
+    }
+    article.append(ranked.length?grid:node('p','Nenhum resultado registrado neste evento.'));
   }
   root.append(article);
 }
@@ -317,12 +474,12 @@ async function sessionChanged(session) {
 async function run(action, success='Alterações salvas.') {
   if(busy||!isAdmin) return;
   busy=true;
-  for(const control of [...fields,...photoImport.elements,picker,adminSeason]) control.disabled=true;
+  for(const control of [...fields,...photoImport.elements,...teamForm.elements,...teamUpload.elements,teamSelection,picker,adminSeason]) control.disabled=true;
   $('status').textContent='Aguarde…';
   try { await action(); $('status').textContent=success; }
   catch(error) { showError(error); }
   finally {
-    for(const control of [...fields,...photoImport.elements,picker,adminSeason]) control.disabled=false;
+    for(const control of [...fields,...photoImport.elements,...teamForm.elements,...teamUpload.elements,teamSelection,picker,adminSeason]) control.disabled=false;
     busy=false;
   }
 }

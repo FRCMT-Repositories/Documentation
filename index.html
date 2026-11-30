@@ -19,7 +19,7 @@
 <button id="save">Salvar rascunho</button>
 <button id="toggle" type="button" hidden></button>
 </form>
-<form id="photoImport" hidden><label>Fotos do evento <input name="photos" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple required></label><button>Importar fotos</button> <button type="button" id="checkPhotoConnection">Testar conexão</button><p id="photoProgress" role="status"></p></form>
+<form id="photoImport" hidden><label>Fotos do evento <input name="photos" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/heic,image/heif,.heic,.heif" multiple required></label><button>Importar fotos</button> <button type="button" id="checkPhotoConnection">Testar conexão</button><p id="photoProgress" role="status"></p></form>
 <h2>Solicitações de acesso</h2><div id="requests"></div>
 </section>
 <section aria-labelledby="events-title"><h2 id="events-title">Temporadas de Mato Grosso</h2><div class="event-filters" id="eventFilters" hidden><label>Temporada <select id="season"></select></label><label>Evento <select id="event"></select></label></div><div id="events">Carregando eventos…</div></section>
@@ -64,7 +64,8 @@ const $=id=>document.getElementById(id);
 const editor=$('editor'), picker=$('selection'), credentials=$('credentials');
 const fields=editor.elements;
 const photoImport=$('photoImport'), seasonPicker=$('season'), eventPicker=$('event');
-let carouselTimer;
+let carouselTimer, carouselPreview;
+let heicModule;
 let posts=[], isAdmin=false, signedIn=false, busy=false, generation=0;
 
 function unwrap({data,error}) { if(error) throw error; return data; }
@@ -126,6 +127,8 @@ function downloadLink(file) {
 }
 function renderEvent() {
   clearInterval(carouselTimer);
+  if(carouselPreview) URL.revokeObjectURL(carouselPreview);
+  carouselPreview=null;
   const root=$('events');
   root.replaceChildren();
   const post=publishedPosts().find(item=>item.id===eventPicker.value);
@@ -153,6 +156,21 @@ function renderEvent() {
   }
   root.append(article);
 }
+async function isHeif(blob) {
+  const bytes=new Uint8Array(await blob.slice(0,128).arrayBuffer());
+  const brand=offset=>String.fromCharCode(...bytes.subarray(offset,offset+4));
+  const heifBrands=['heic','heix','hevc','hevx','heim','heis','hevm','hevs','mif1','msf1'];
+  if(brand(4)!=='ftyp') return false;
+  const size=new DataView(bytes.buffer).getUint32(0);
+  const brands=[brand(8)];
+  for(let i=16;i+4<=Math.min(bytes.length,size);i+=4) brands.push(brand(i));
+  return !brands.some(value=>value==='avif'||value==='avis') && brands.some(value=>heifBrands.includes(value));
+}
+async function convertHeif(blob) {
+  heicModule??=import('https://cdn.jsdelivr.net/npm/heic-to@1.6.7/+esm').catch(error=>{heicModule=null;throw error;});
+  const {heicTo}=await heicModule;
+  return heicTo({blob,type:'image/jpeg',quality:0.9});
+}
 function addCarousel(article,photos) {
   const region=node('section');
   region.setAttribute('aria-label','Carrossel de fotos do evento');
@@ -168,12 +186,31 @@ function addCarousel(article,photos) {
   let index=0, revision=0, paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
   async function show() {
     const request=++revision;
+    if(carouselPreview) URL.revokeObjectURL(carouselPreview);
+    carouselPreview=null;
     const photo=photos[index], img=node('img'), message=node('p','Carregando foto…');
     message.className='photo-message';
     img.alt=photo.filename;
     img.hidden=true;
     img.onload=()=>{img.hidden=false;message.hidden=true;};
-    img.onerror=()=>{message.textContent='Não foi possível exibir esta foto.';};
+    img.onerror=async()=>{
+      img.onerror=null;
+      try {
+        const response=await fetch(img.src,{signal:AbortSignal.timeout(20000)});
+        if(!response.ok) throw new Error('Imagem indisponível.');
+        const blob=await response.blob();
+        if(!(await isHeif(blob))) throw new Error('Formato inválido.');
+        const jpeg=await convertHeif(blob);
+        if(revision!==request||!stage.contains(img)||!stage.isConnected) return;
+        carouselPreview=URL.createObjectURL(jpeg);
+        img.onerror=()=>{message.textContent='Não foi possível exibir esta foto.';};
+        img.src=carouselPreview;
+        const link=meta.querySelector('a');
+        link.href=carouselPreview;
+        link.download=photo.filename.replace(/\.[^.]+$/,'')+'.jpg';
+        link.onclick=null;
+      } catch { message.textContent='Não foi possível exibir esta foto.'; }
+    };
     stage.replaceChildren(message,img);
     counter.textContent='Foto '+(index+1)+' de '+photos.length;
     meta.replaceChildren(counter,downloadLink(photo));
@@ -281,7 +318,15 @@ photoImport.addEventListener('submit',event=>{
     try {
       progress.textContent='Verificando a conexão com o GitHub…';
       await writeImage(null,'POST');
-      for(const [index,photo] of photos.entries()) {
+      for(const [index,original] of photos.entries()) {
+        let photo=original;
+        try {
+          if(await isHeif(original)) {
+            progress.textContent='Convertendo '+original.name+' para JPEG…';
+            const jpeg=await convertHeif(original);
+            photo=new File([jpeg],original.name.replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg'});
+          }
+        } catch { failed.push(original.name+' (falha na conversão de HEIF para JPEG)'); continue; }
         progress.textContent="Enviando "+(index+1)+" de "+photos.length+" ao GitHub · "+photo.name;
         const extension=imageTypes[photo.type];
         if(!extension) { failed.push(photo.name+' (use JPEG, PNG, WebP, GIF ou AVIF)'); continue; }

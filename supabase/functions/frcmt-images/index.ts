@@ -8,6 +8,24 @@ const types: Record<string,string> = {jpg:"image/jpeg",png:"image/png",webp:"ima
 function fetchWithDeadline(input:string, init:RequestInit={}) {
   return fetch(input,{...init,signal:AbortSignal.timeout(20000)});
 }
+async function removeEventFolder(repoURL:string, gh:Record<string,string>, branch:string, eventId:string) {
+  const api=async(path:string, method="GET", body?:unknown)=>{
+    const response=await fetchWithDeadline(repoURL+path,{method,headers:{...gh,"Content-Type":"application/json"},body:body===undefined?undefined:JSON.stringify(body)});
+    if(!response.ok) throw new Error("GitHub "+response.status);
+    return response.json();
+  };
+  const ref="/git/refs/heads/"+branch.split("/").map(encodeURIComponent).join("/");
+  const head=await api(ref);
+  const commit=await api("/git/commits/"+head.object.sha);
+  const root=await api("/git/trees/"+commit.tree.sha);
+  const images=root.tree.find((entry:{path:string,type:string})=>entry.path==="images" && entry.type==="tree");
+  if(!images) return;
+  const folders=await api("/git/trees/"+images.sha);
+  if(!folders.tree.some((entry:{path:string,type:string})=>entry.path===eventId && entry.type==="tree")) return;
+  const tree=await api("/git/trees","POST",{base_tree:commit.tree.sha,tree:[{path:"images/"+eventId,mode:"040000",type:"tree",sha:null}]});
+  const next=await api("/git/commits","POST",{message:"Remover pasta de mídia do evento FRCMT",tree:tree.sha,parents:[head.object.sha]});
+  await api(ref,"PATCH",{sha:next.sha,force:false});
+}
 function json(status:number, body:unknown) {return Response.json(body,{status,headers:cors});}
 Deno.serve(async req=>{
   if(req.method==="OPTIONS") return new Response(null,{headers:cors});
@@ -17,7 +35,8 @@ Deno.serve(async req=>{
     const url=new URL(req.url);
     const path=url.searchParams.get("path")??"";
     const connectionCheck=req.method==="POST" && url.searchParams.get("check")==="1";
-    if(!connectionCheck && !pathPattern.test(path)) return json(400,{error:"Caminho de imagem inválido."});
+    const eventFolder=req.method==="DELETE" && url.searchParams.get("scope")==="event" && new RegExp("^"+uuid+"$").test(path);
+    if(!connectionCheck && !eventFolder && !pathPattern.test(path)) return json(400,{error:"Caminho de imagem inválido."});
     const extension=path.split(".").pop()!;
     if(req.method==="GET"){
       const query=new URLSearchParams({select:"filename",path:"eq."+path,is_image:"eq.true"});
@@ -52,15 +71,21 @@ Deno.serve(async req=>{
     if(repoResponse.status===401) return json(503,{error:"O GitHub recusou o token configurado no Supabase."});
     if(repoResponse.status===403 || repoResponse.status===404) return json(503,{error:"O token não conseguiu acessar o repositório de imagens. Confira o nome do repositório e o acesso do token."});
     if(!repoResponse.ok) return json(502,{error:"O GitHub não conseguiu consultar o repositório agora."});
-    if((await repoResponse.json()).private!==true) return json(503,{error:"O repositório de imagens precisa ser privado."});
+    const repository=await repoResponse.json();
+    if(repository.private!==true) return json(503,{error:"O repositório de imagens precisa ser privado."});
     if(connectionCheck) return json(200,{ok:true});
+    if(eventFolder){
+      try { await removeEventFolder(repoURL,gh,repository.default_branch,path); }
+      catch { return json(502,{error:"A pasta do evento não pôde ser removida do GitHub. Confira o acesso de escrita e tente novamente."}); }
+      return json(200,{ok:true});
+    }
     if(req.method==="DELETE"){
       const current=await fetchWithDeadline(api,{headers:gh});
       if(current.status===404) return json(200,{ok:true});
-      if(!current.ok) return json(502,{error:"Falha ao consultar o envio parcial."});
+      if(!current.ok) return json(502,{error:"Falha ao consultar a imagem no GitHub."});
       const {sha}=await current.json();
-      const removed=await fetchWithDeadline(api,{method:"DELETE",headers:{...gh,"Content-Type":"application/json"},body:JSON.stringify({message:"Remover envio parcial FRCMT",sha})});
-      return removed.ok?json(200,{ok:true}):json(502,{error:"Falha ao remover o envio parcial."});
+      const removed=await fetchWithDeadline(api,{method:"DELETE",headers:{...gh,"Content-Type":"application/json"},body:JSON.stringify({message:"Remover imagem FRCMT",sha})});
+      return removed.ok?json(200,{ok:true}):json(502,{error:"Falha ao remover a imagem do GitHub."});
     }
     if(req.headers.get("content-type")!==types[extension]) return json(415,{error:"Formato de imagem inválido."});
     const reader=req.body?.getReader();
